@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071426">
+  <meta name="description" content="Особистий сайт-візитка Назара: технології, геймінг, програмування та творчість.">
+  <title>Назар — особистий сайт</title>
+  <style>
+    :root {
+      --bg: #071426;
+      --panel: #0d2036;
+      --panel-light: #112b47;
+      --text: #f2f8ff;
+      --muted: #a9bfd4;
+      --blue: #55c5ff;
+      --line: rgba(108, 190, 245, .19);
+      --glow: 0 0 32px rgba(48, 169, 255, .16);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+    body {
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 80% 5%, rgba(16, 104, 166, .16), transparent 35rem),
+        radial-gradient(ellipse at 10% 55%, rgba(18, 83, 139, .12), transparent 32rem),
+        var(--bg);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+    .container { width: min(1100px, 90%); margin: 0 auto; }
+    header {
+      position: fixed; inset: 0 0 auto; z-index: 20;
+      background: rgba(5, 16, 30, .82);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+    }
+    .nav {
+      min-height: 72px; display: flex; align-items: center;
+      justify-content: space-between; gap: 24px;
+    }
+    .logo { color: var(--blue); font-size: 1.15rem; font-weight: 850; letter-spacing: .12em; text-decoration: none; }
+    .nav-links { display: flex; gap: 26px; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: .94rem; transition: color .2s; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--blue); }
+    .menu-toggle {
+      display: none; border: 1px solid var(--line); background: var(--panel);
+      color: var(--text); padding: 8px 12px; border-radius: 9px; cursor: pointer;
+    }
+    .hero {
+      min-height: 100svh; display: grid; place-items: center;
+      padding: 130px 0 80px; text-align: center; position: relative;
+    }
+    .hero::before {
+      content: ""; position: absolute; z-index: 0; width: 330px; height: 330px;
+      border-radius: 50%; background: rgba(38, 166, 255, .10);
+      filter: blur(85px); pointer-events: none;
+    }
+    .hero-content {
+      position: relative; z-index: 1; max-width: 790px;
+      color: #f2f8ff; width: 100%;
+    }
+    .hero-content h1, .hero-content p, .hero-content .eyebrow,
+    .hero-content .actions { position: relative; z-index: 2; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; color: var(--blue);
+      border: 1px solid var(--line); background: rgba(13, 32, 54, .72);
+      padding: 7px 14px; border-radius: 99px; font-size: .78rem;
+      font-weight: 750; letter-spacing: .13em; text-transform: uppercase;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #5ee0a0; box-shadow: 0 0 12px #5ee0a0; }
+    h1 { font-size: clamp(2.8rem, 8vw, 5.8rem); line-height: 1.06; margin: 25px 0 18px; letter-spacing: -.055em; }
+    .accent { color: var(--blue); text-shadow: 0 0 30px rgba(85, 197, 255, .25); }
+    .hero p { max-width: 650px; margin: 0 auto; color: var(--muted); font-size: clamp(1rem, 2.2vw, 1.18rem); }
+    .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 13px; margin-top: 32px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; padding: 0 22px; border-radius: 10px;
+      text-decoration: none; font-weight: 750; transition: transform .2s, box-shadow .2s, background .2s;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { background: var(--blue); color: #041321; box-shadow: 0 8px 28px rgba(55, 174, 255, .2); }
+    .btn-primary:hover { box-shadow: 0 12px 34px rgba(55, 174, 255, .34); }
+    .btn-secondary { border: 1px solid var(--line); color: var(--text); background: rgba(13, 32, 54, .55); }
+    section { padding: 95px 0; }
+    .section-heading { text-align: center; margin-bottom: 42px; }
+    .section-heading .kicker { color: var(--blue); font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h2 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin-top: 8px; letter-spacing: -.035em; }
+    .section-heading p { color: var(--muted); margin: 13px auto 0; max-width: 620px; }
+    .about-card {
+      max-width: 850px; margin: auto; padding: clamp(24px, 5vw, 42px);
+      border: 1px solid var(--line); border-radius: 20px;
+      background: linear-gradient(145deg, rgba(17, 43, 71, .88), rgba(10, 27, 46, .86));
+      box-shadow: var(--glow);
+    }
+    .about-card p { color: var(--muted); font-size: 1.04rem; }
+    .about-card p + p { margin-top: 15px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      min-height: 220px; padding: 26px; border-radius: 17px;
+      background: linear-gradient(150deg, rgba(17, 43, 71, .92), rgba(10, 27, 46, .92));
+      border: 1px solid var(--line); transition: transform .22s, border-color .22s, box-shadow .22s;
+    }
+    .card:hover { transform: translateY(-6px); border-color: rgba(85, 197, 255, .55); box-shadow: var(--glow); }
+    .icon {
+      width: 49px; height: 49px; display: grid; place-items: center;
+      border-radius: 13px; background: rgba(85, 197, 255, .10);
+      color: var(--blue); font-size: 1.55rem; margin-bottom: 19px;
+    }
+    .card h3 { font-size: 1.12rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: .94rem; }
+    .quote {
+      max-width: 850px; margin: auto; text-align: center; padding: 36px;
+      border: 1px solid var(--line); border-radius: 18px;
+      background: rgba(13, 32, 54, .62); box-shadow: var(--glow);
+    }
+    .quote p { color: var(--muted); font-size: clamp(1.1rem, 3vw, 1.45rem); }
+    .quote strong { color: var(--blue); }
+    .contact-box { text-align: center; }
+    .contact-box p { color: var(--muted); max-width: 570px; margin: 12px auto 0; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: #7892aa; text-align: center; font-size: .88rem; }
+    .reveal { opacity: 1; transform: none; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (max-width: 760px) {
+      .menu-toggle { display: inline-block; }
+      .nav-links {
+        display: none; position: absolute; top: 72px; left: 0; right: 0;
+        padding: 18px 5%; background: rgba(5, 16, 30, .98);
+        border-bottom: 1px solid var(--line); flex-direction: column; gap: 15px;
+      }
+      .nav-links.open { display: flex; }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: auto; }
+      section { padding: 75px 0; }
+      .quote { padding: 25px 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#home">NAZAR<span class="accent">.</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Відкрити меню" aria-expanded="false">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Головна</a></li>
+        <li><a href="#about">Про мене</a></li>
+        <li><a href="#interests">Інтереси</a></li>
+        <li><a href="#projects">Мої напрямки</a></li>
+        <li><a href="#contact">Зв’язок</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <div class="eyebrow"><span class="dot"></span> Особиста сторінка</div>
+        <h1>Привіт, я <span class="accent">Назар</span></h1>
+        <p>Цікавлюся технологіями, комп’ютерами, відеоіграми та цифровою творчістю. Люблю відкривати нове, експериментувати й розвивати свої навички.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#about">Познайомитися</a>
+          <a class="btn btn-secondary" href="#interests">Мої інтереси</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="kicker">Коротко про мене</div>
+          <h2>Хто я <span class="accent">?</span></h2>
+          <p>Особистий простір, у якому зібрано те, що мене захоплює.</p>
+        </div>
+        <div class="about-card reveal">
+          <p>Мене звати Назар. Мені подобається розбиратися в комп’ютерній техніці, порівнювати комплектуючі та знаходити цікаві рішення для ігор і повсякденного використання.</p>
+          <p>Також мене захоплюють відеоігри, програмування, створення сайтів і дизайн. Я люблю вивчати нові інструменти, пробувати власні ідеї та поступово перетворювати їх на готові проєкти.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="interests">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="kicker">Що мене захоплює</div>
+          <h2>Мої <span class="accent">інтереси</span></h2>
+          <p>Кілька напрямів, яким я приділяю увагу та в яких хочу розвиватися.</p>
+        </div>
+        <div class="cards">
+          <article class="card reveal">
+            <div class="icon" aria-hidden="true">🖥️</div>
+            <h3>Комп’ютерна техніка</h3>
+            <p>Комплектуючі, збірки ПК, монітори, миші, клавіатури та оптимізація продуктивності.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon" aria-hidden="true">🎮</div>
+            <h3>Відеоігри</h3>
+            <p>Dota 2, Counter-Strike 2, GTA та інші ігри. Цікавлюся ігровими механіками й кіберспортом.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon" aria-hidden="true">💻</div>
+            <h3>Програмування</h3>
+            <p>Вивчення мов програмування, основ веброзробки та створення власних цифрових проєктів.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon" aria-hidden="true">🤖</div>
+            <h3>Штучний інтелект</h3>
+            <p>Нові можливості ШІ, корисні цифрові інструменти та способи застосування технологій.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon" aria-hidden="true">🎨</div>
+            <h3>Дизайн і творчість</h3>
+            <p>Оформлення сайтів, візуальні ідеї, презентації та створення сучасного цифрового стилю.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon" aria-hidden="true">🚀</div>
+            <h3>Саморозвиток</h3>
+            <p>Нові знання, практичний досвід, цікаві завдання та постійне вдосконалення навичок.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="kicker">Мій цифровий світ</div>
+          <h2>Чим я <span class="accent">займаюся</span></h2>
+          <p>Теми та ідеї, які мене особливо цікавлять.</p>
+        </div>
+        <div class="cards">
+          <article class="card reveal">
+            <div class="icon" aria-hidden="true">⚙️</div>
+            <h3>Збірки та апгрейд ПК</h3>
+            <p>Порівнюю процесори й відеокарти, цікавлюся продуктивністю в іграх та підбором комплектуючих.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon" aria-hidden="true">🏅</div>
+            <h3>Ігровий світ</h3>
+            <p>Серед моїх ігрових інтересів — Dota 2, Counter-Strike 2 та GTA 5 RP. Також стежу за кіберспортом.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon" aria-hidden="true">🌐</div>
+            <h3>Веброзробка</h3>
+            <p>Цікавлюся створенням сайтів за допомогою HTML і CSS, оформленням сторінок та їх адаптацією для смартфонів.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon" aria-hidden="true">🎧</div>
+            <h3>Ігрова периферія</h3>
+            <p>Досліджую ігрові миші, клавіатури, навушники та налаштування обладнання для комфортної гри.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon" aria-hidden="true">🧩</div>
+            <h3>Ідеї для проєктів</h3>
+            <p>Мене цікавлять Discord-боти для організації турнірів, реєстрації гравців і формування команд.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon" aria-hidden="true">🖼️</div>
+            <h3>Дизайн і презентації</h3>
+            <p>Створюю навчальні презентації, підбираю візуальний стиль і працюю над оформленням цифрових матеріалів.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="quote reveal">
+          <p>«Не зупинятися на досягнутому, <strong>цікавитися новим</strong> і втілювати власні ідеї в життя».</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact-box reveal">
+        <div class="section-heading">
+          <div class="kicker">Дякую за увагу</div>
+          <h2>До зустрічі <span class="accent">!</span></h2>
+          <p>Це моя особиста сторінка-візитка. Посилання на соціальні мережі можна додати сюди пізніше.</p>
+        </div>
+        <a class="btn btn-primary" href="#home">На початок ↑</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Назар. Особистий сайт-візитка.</div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.textContent = isOpen ? '✕' : '☰';
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰';
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Усі розділи одразу видимі, зокрема у вбудованому переглядачі iPhone.
+  </script>
+</body>
+</html>
